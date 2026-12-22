@@ -1,18 +1,48 @@
-# Design-of-FIR-Filters-using-hamming-window
+Design-of-FIR-Filters-using-rectangular-window
+DESIGN OF LOW PASS FIR DIGITAL FILTER
+AIM:
+To generate design of low pass FIR digital filter using SCILAB
 
-# DESIGN OF LOW PASS FIR DIGITAL FILTER 
+APPARATUS REQUIRED:
+PC Installed with SCILAB
 
-# AIM: 
-          
-  To generate design of high pass FIR digital filter using SCILAB 
+PROGRAM
+clc;
+clear;
+close;
+N = 25;           
+wc = 0.4 * %pi;    
+alpha = (N - 1) / 2; 
 
-# APPARATUS REQUIRED: 
+hd = zeros(1, N);
+for n = 0:N-1
+    if (n - alpha) == 0 then
+        hd(n+1) = wc / %pi;
+    else
+        hd(n+1) = sin(wc * (n - alpha)) / (%pi * (n - alpha));
+    end
+end
 
-  PC Installed with SCILAB 
+w = ones(1, N);
 
-# PROGRAM 
+h = hd .* w;
 
+Nfft = 1024;              
+H = fft(h, -1);           
+H = [H, zeros(1, Nfft - N)];
+H = fft(H, -1);           
 
-# OUTPUT
+f = (0:Nfft-1) / Nfft;
 
-# RESULT
+plot(f, abs(H));
+xlabel('Normalized Frequency');
+ylabel('Magnitude');
+title('Low Pass FIR Filter using Rectangular Window');
+xgrid();
+
+disp("Filter Coefficients:");
+disp(h);
+OUTPUT
+image
+RESULT
+Thus the given program is executed successfully and the output is verified.
